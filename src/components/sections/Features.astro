@@ -1,81 +1,75 @@
 ---
-import { featureCols, features, featureProse, site } from "../../data/site";
+import { featureCols, features, featureProse } from "../../data/site";
 ---
 
 <section class="section wrap" id="features">
-  <div class="sec-head">
-    <h2 class="t-head reveal">三种入口，同一条命令</h2>
-    <p class="t-body reveal reveal--d1 sec-head__lead">
-      每一个菜单项、工具与手势都来自一个拥有 400+ 条命令的注册表。你在界面上点到的任何效果，
-      <a class="tlink" href={site.mcp}>命令行与 MCP 服务器</a> 同样能做到。
-    </p>
-  </div>
-
-  <div class="table reveal reveal--d2" role="table" aria-label="三种入口对比表" style="margin-top: clamp(48px, 6vw, 88px);">
-    <div class="table__row table__row--head" role="row">
-      <div class="table__cell table__head" role="columnheader">能力</div>
-      <div class="table__cell table__head" role="columnheader">{featureCols[0]}</div>
-      <div class="table__cell table__head" role="columnheader">{featureCols[1]}</div>
-      <div class="table__cell table__head table__cell--feathead" role="columnheader">{featureCols[2]}</div>
+  <div class="sechead reveal">
+    <div class="sechead__copy">
+      <span class="eyebrow">Features · 功能特性</span>
+      <h2 class="h2" style="margin-top: 16px;">
+        六件事，<br />
+        做到不留遗憾。
+      </h2>
+      <p class="lead sechead__lead">
+        自行构建的布局、可扩展的组件、毫不妥协的矢量、到位的填充与效果、精美的文字排版，
+        以及把组件属性直接变成形参的原型与交付。
+      </p>
     </div>
-
-    {
-      features.map((row, i) => (
-        <div class={`table__row${i % 2 === 0 ? " table__row--alt" : ""}`} role="row">
-          <div class="table__cell table__cap" role="cell">
-            <span class="table__idx">{String(i + 1).padStart(2, "0")}</span>
-            <span>{row.name}</span>
-          </div>
-          <div class="table__cell" role="cell">{row.ui}</div>
-          <div class="table__cell" role="cell">
-            <Fragment set:html={row.cli} />
-          </div>
-          <div class="table__cell table__cell--feat" role="cell">
-            <Fragment set:html={row.mcp} />
-          </div>
-        </div>
-      ))
-    }
+    <span class="sechead__note">Six chapters · v0.21.0</span>
   </div>
 
-  <div class="table--phone reveal reveal--d2" style="margin-top: 40px;">
+  <div class="feat">
     {
-      features.map((row, i) => (
-        <div class={`tcard${i % 2 === 0 ? " tcard--alt" : ""}`}>
-          <div class="tcard__name">{row.name}</div>
-          <div class="tcard__line">
-            <b>{featureCols[0]}</b>
-            <span>{row.ui}</span>
-          </div>
-          <div class="tcard__line">
-            <b>{featureCols[1]}</b>
-            <span>
-              <Fragment set:html={row.cli} />
-            </span>
-          </div>
-          <div class="tcard__line tcard__line--feat">
-            <b>{featureCols[2]}</b>
-            <span>
-              <Fragment set:html={row.mcp} />
-            </span>
-          </div>
-        </div>
-      ))
-    }
-  </div>
-
-  <div class="featgrid" style="margin-top: clamp(72px, 8vw, 124px);">
-    {
-      featureProse.map((f, i) => (
-        <article class={`featgrid__item reveal${i % 2 === 1 ? " reveal--d1" : ""}`}>
-          <div class="featgrid__top">
-            <span class="featgrid__num">{String(i + 1).padStart(2, "0")}.</span>
+      featureProse.map((f) => (
+        <article class="feat__row reveal">
+          <span class="feat__no">{f.no}</span>
+          <div class="feat__left">
             <h3>{f.h}</h3>
+            <span class="feat__en">{f.en}</span>
+            <p class="feat__lead">{f.lead}</p>
           </div>
-          <p class="featgrid__lead">{f.lead}</p>
-          <p class="featgrid__body">{f.body}</p>
+          <div class="feat__right">
+            <p class="feat__body">{f.body}</p>
+            <ul class="feat__tags">
+              {f.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </div>
         </article>
       ))
     }
+  </div>
+
+  <div class="ctable reveal">
+    <div class="ctable__head">
+      <h3>三种入口，同一条命令</h3>
+      <p>每一个菜单项、工具与手势，都来自同一个 400+ 条命令的注册表。</p>
+    </div>
+    <div class="ctable__scroll">
+      <table>
+        <caption class="small muted" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">
+          FigCraft 界面点击、命令行与 MCP / JSON 三种入口的对照
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">你要做的事</th>
+            {featureCols.map((c) => <th scope="col">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            features.map((r) => (
+              <tr>
+                <td>{r.name}</td>
+                <td set:html={r.ui} />
+                <td set:html={r.cli} />
+                <td set:html={r.mcp} />
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>

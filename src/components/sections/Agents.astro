@@ -1,92 +1,70 @@
 ---
-import { site } from "../../data/site";
-
-const lines: { c?: boolean; t: string }[] = [
-  { c: true, t: "# 无界面：渲染与导出" },
-  { t: "figcraft-cli render landing.figcraft -o landing.png --scale 2" },
-  { t: "figcraft-cli export landing.figcraft -o out/ --format svg" },
-  { t: "" },
-  { c: true, t: "# 不带窗口地运行一段命令脚本" },
-  { t: "figcraft-cli run build-card.json --out card.figcraft" },
-  { t: "" },
-  { c: true, t: "# 列出每条命令及其参数" },
-  { t: "figcraft-cli commands --filter autoLayout" },
-  { t: "" },
-  { c: true, t: "# 让智能体通过 MCP 驱动它（无界面，或附加到正在运行的应用）" },
-  { t: "figcraft-cli mcp" },
-  { t: "figcraft-cli mcp --attach 47800" },
-];
-
-const copyableScript = lines
-  .filter((l) => !l.c && l.t.trim().length > 0)
-  .map((l) => l.t)
-  .join("\n");
+import AgentsTerminal from "../react/AgentsTerminal";
+import { agentPoints, site } from "../../data/site";
 ---
 
-<section class="section darkfield" id="agents">
+<section class="section agents dark" id="agents">
   <div class="wrap">
     <div class="agents__grid">
-      <div class="agents__left reveal">
-        <h2 class="t-head">为智能体而打造</h2>
-        <p class="t-body" style="margin-top: 22px; max-width: 36ch;">
-          界面、命令行、JSON 控制通道与 MCP 服务器调用的是同一批命令。所以脚本和 AI 智能体能做到的，
-          和你用鼠标做到的，是同一件事。
+      <div class="reveal">
+        <span class="eyebrow">Built for agents · 为智能体而打造</span>
+        <h2 class="h2" style="margin-top: 16px;">
+          点得到的，<br />
+          智能体也做得到。
+        </h2>
+        <p class="lead" style="margin-top: 20px; color: #c8d8d1; max-width: 34em;">
+          每一个菜单项、工具与手势都运行同一个注册表里的 400+ 条命令之一。界面、CLI、JSON 控制通道与
+          MCP 服务器调用的都是同一批命令，所以你能点击的，脚本和 AI 智能体同样能做到。
         </p>
-        <p class="t-body t-muted" style="margin-top: 22px; max-width: 36ch;">
-          桌面应用还提供仅回环的控制通道
-          <code>figcraft --control &lt;port&gt;</code>，可检查界面状态、用指针与按键事件驱动工具，以及截图。
-        </p>
+
+        <dl class="agents__points">
+          {
+            agentPoints.map((p) => (
+              <div class="agents__point">
+                <dt>{p.k}</dt>
+                <dd>{p.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
         <div class="agents__links">
           <a class="tlink" href={site.mcp}>MCP 文档 ↗</a>
-          <a class="tlink" href={`${site.repo}/blob/main/docs/cli.md`}>CLI 文档 ↗</a>
-          <a class="tlink" href={`${site.repo}/blob/main/docs/control-protocol.md`}>控制通道 ↗</a>
+          <a class="tlink" href={site.cli}>CLI 文档 ↗</a>
+          <a class="tlink" href={site.control}>控制通道协议 ↗</a>
         </div>
       </div>
 
-      <div class="agents__right reveal reveal--d2">
-        <div data-ui class="term">
-          <div class="ui__bar">
-            <span><b>figcraft-cli</b> · zsh</span>
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <span>400+ 条命令</span>
-              <button
-                type="button"
-                class="term__copy"
-                data-copy-cli={copyableScript}
-                aria-label="复制全部命令行示例"
-              >
-                复制命令
-              </button>
-            </div>
-          </div>
-          <pre class="codebox term__body"><code>{
-              lines.map((l) => (
-                <div class={l.c ? "c" : l.t ? "term__cmd" : undefined}>
-                  {l.t === "" ? "\u00a0" : l.t}
-                </div>
-              ))
-            }</code></pre>
+      <div class="reveal reveal--d2">
+        <AgentsTerminal client:idle />
+      </div>
+    </div>
+
+    <div class="agents__flow reveal">
+      <div class="agents__flow-copy">
+        <h3>一套注册表，四个入口。</h3>
+        <p>
+          桌面应用还提供仅回环的控制通道 <code>figcraft --control &lt;port&gt;</code>，可以检查界面状态、
+          用指针与按键事件驱动工具，以及截图。MCP 服务器可以用
+          <code>--automation-read-root</code> 与 <code>--automation-write-root</code>
+          把智能体能碰到的文件限定在两个文件夹里，也能以 <code>--headless</code> 无界面运行。
+        </p>
+      </div>
+
+      <div class="flowmap" role="img" aria-label="界面、CLI、JSON 控制通道与 MCP 服务器都连接到同一个 400+ 条命令的注册表，由纯 Rust 引擎执行">
+        <div class="flowmap__inputs">
+          <span class="flowmap__node"><i aria-hidden="true"></i>界面 UI</span>
+          <span class="flowmap__node"><i aria-hidden="true"></i>命令行 CLI</span>
+          <span class="flowmap__node"><i aria-hidden="true"></i>JSON 控制通道</span>
+          <span class="flowmap__node"><i aria-hidden="true"></i>MCP 服务器</span>
+        </div>
+        <div class="flowmap__arrow" aria-hidden="true"></div>
+        <div class="flowmap__hub">
+          <b>Command registry</b>
+          <span>400+ 条命令 · 纯 Rust 引擎 · 守卫执行</span>
+          <em>一条命令 = 一步撤销</em>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<script is:inline>
-  (function () {
-    var btn = document.querySelector("[data-copy-cli]");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var text = btn.getAttribute("data-copy-cli") || "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          var prev = btn.textContent;
-          btn.textContent = "已复制";
-          setTimeout(function () {
-            btn.textContent = prev;
-          }, 1500);
-        });
-      }
-    });
-  })();
-</script>

@@ -1,27 +1,41 @@
 ---
-import { privacy } from "../../data/site";
+import { privacy, site } from "../../data/site";
 ---
 
-<section class="section darkfield" id="privacy">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="t-head reveal">分享之前，先知道这些</h2>
-      <p class="t-body t-muted reveal reveal--d1 sec-head__lead">
-        FigCraft 可以离线工作：没有账号，没有遥测，在你分享或加入文件之前不会连接任何服务器。
-        实时协作会话属于预览功能。
+<section class="section wrap" id="privacy">
+  <div class="sechead reveal">
+    <div class="sechead__copy">
+      <span class="eyebrow">Privacy · 隐私与在线分享</span>
+      <h2 class="h2" style="margin-top: 16px;">
+        离线是默认，<br />
+        分享由你掌控。
+      </h2>
+      <p class="lead sechead__lead">
+        FigCraft 没有账号，没有遥测；在你分享或加入一个文件之前，它不会联系任何服务器。
+        实时会话还是预览功能——分享重要的东西之前，先知道分享会做什么。
       </p>
     </div>
-    <div class="privacy">
-      {
-        privacy.map((p, i) => (
-          <article class={`privacy__item reveal${i === 1 ? " reveal--d1" : i === 2 ? " reveal--d2" : ""}`}>
-            <span class="privacy__num">{String(i + 1).padStart(2, "0")}.</span>
-            <h3>{p.h}</h3>
-            <p class="privacy__lead">{p.lead}</p>
-            <p class="privacy__body">{p.body}</p>
-          </article>
-        ))
-      }
-    </div>
+    <span class="sechead__note">No account · no telemetry</span>
   </div>
+
+  <div class="priv__grid reveal">
+    {
+      privacy.map((p) => (
+        <article class="pcard">
+          <span class="pcard__no">{p.no}</span>
+          <h3>{p.h}</h3>
+          <p>{p.body}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="priv__foot reveal">
+    默认服务器的条款在
+    <a class="tlink" href={`${site.repo}/blob/main/docs/online-sharing-terms.md`}>
+      docs/online-sharing-terms.md
+    </a>
+    ；想自己托管，看
+    <a class="tlink" href={site.server}>docs/server.md</a>。
+  </p>
 </section>

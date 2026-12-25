@@ -1,0 +1,56 @@
+---
+import TemplatePicker from "../react/TemplatePicker";
+import { quickstart, quickstartNotes, site } from "../../data/site";
+---
+
+<section class="section start" id="get-started">
+  <div class="wrap">
+    <div class="start__grid">
+      <div class="start__copy reveal">
+        <span class="eyebrow">Get started · 快速开始</span>
+        <h2 class="h2">画出你的<br />第一屏。</h2>
+        <p class="lead">
+          首页的「模板」标签页有九个入门文件，也可以从「文件 ▸ 从模板新建…」打开。
+          它们由原创的合成内容在代码中构建，所以脚本与智能体同样能打开它们。
+        </p>
+        <a class="btn btn--mint" href={site.latest}>
+          下载 FigCraft <span class="btn__arrow">↗</span>
+        </a>
+        <div class="agents__links">
+          <a class="tlink" href={site.releases}>全部发行版 ↗</a>
+          <a class="tlink" href={site.repo}>GitHub 源码 ↗</a>
+          <a class="tlink" href={site.figcraftApp}>getartcraft.com ↗</a>
+        </div>
+      </div>
+
+      <div class="reveal reveal--d2">
+        <TemplatePicker client:idle />
+      </div>
+    </div>
+
+    <div class="quick reveal">
+      <div class="quick__term">
+        <div class="quick__bar">
+          <span>从源码运行 · zsh</span>
+          <span>字体来自 craft-fonts</span>
+        </div>
+        <pre class="quick__code"><code>{
+          quickstart.map((l) => (
+            <span class={l.c ? "c" : ""}>
+              {l.t}
+              {"\n"}
+            </span>
+          ))
+        }</code></pre>
+      </div>
+
+      <ul class="quick__notes">
+        {quickstartNotes.map((n) => <li>{n}</li>)}
+        <li>
+          想在浏览器里运行：安装 <a class="tlink" href="https://trunkrs.dev/">trunk</a> 后执行
+          <code>cargo xtask wasm</code>；发版也提供 web 构建。
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

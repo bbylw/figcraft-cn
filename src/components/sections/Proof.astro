@@ -1,34 +1,64 @@
 ---
-import { proofTiles, proofFacts } from "../../data/site";
+import { proofFacts, proofTiles } from "../../data/site";
 ---
 
-<section class="section wrap" id="under-the-hood">
-  <div class="board">
-    <div class="tile tile--head reveal">
-      <h2>底层实现</h2>
-      <p class="tile__head-sub">纯数据文档模型 · 零外部 Web 视图依赖</p>
+<section class="section proof" id="under-the-hood">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <div class="sechead__copy">
+        <span class="eyebrow">Under the hood · 底层实现</span>
+        <h2 class="h2" style="margin-top: 16px;">
+          引擎优先，界面轻薄，<br />
+          永不崩溃。
+        </h2>
+        <p class="lead sechead__lead">
+          纯数据的文档模型与命令引擎，上面是一层薄而可替换的 egui。没有 Electron，没有 Web 视图；
+          整套引擎与界面也能编译成 WebAssembly，在浏览器里跑起来。
+        </p>
+      </div>
+      <span class="sechead__note">Rust · egui · tiny-skia</span>
     </div>
-    {
-      proofTiles.map((t, i) => (
-        <div class={`tile reveal${i % 4 === 1 ? " reveal--d1" : i % 4 === 2 ? " reveal--d2" : i % 4 === 3 ? " reveal--d3" : ""}`}>
-          <div class="tile__name">{t.name}</div>
-          <div class="tile__note">{t.note}</div>
-        </div>
-      ))
-    }
-  </div>
 
-  <div class="proof__facts">
-    {
-      proofFacts.map((f, idx) => (
-        <div class="proof__fact reveal">
-          <div class="proof__fact-k">
-            <span class="proof__fact-num">{String(idx + 1).padStart(2, "0")}.</span>
-            <b>{f.k}</b>
+    <div class="tiles reveal">
+      {
+        proofTiles.map((t) => (
+          <div class="tile">
+            <b>{t.name}</b>
+            <span>{t.note}</span>
           </div>
-          <p class="proof__fact-v">{f.v}</p>
+        ))
+      }
+    </div>
+
+    <div class="proof__layers">
+      <div class="reveal">
+        <div class="layers" aria-label="分层架构">
+          <div class="layer layer--top">
+            应用层 <span>界面 · CLI · 控制通道 · MCP · 协作服务器</span>
+          </div>
+          <div class="layer layer--mid">
+            命令注册表 <span>400+ 条命令 · 守卫 · 一步撤销</span>
+          </div>
+          <div class="layer layer--base">
+            文档与渲染 <span>不可变映射 · tiny-skia · HarfRust</span>
+          </div>
         </div>
-      ))
-    }
+        <p class="layers__note">
+          跨 crate 的层级依赖在构建时检查：<code>cargo xtask layers</code>。撤销快照只是指向不可变有序映射的引用，
+          布局、组件同步与文字测量只重访发生变化的部分。
+        </p>
+      </div>
+
+      <dl class="facts reveal reveal--d1">
+        {
+          proofFacts.map((f) => (
+            <div class="fact">
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
   </div>
 </section>

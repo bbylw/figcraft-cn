@@ -1,0 +1,32 @@
+---
+import BoardDemo from "../react/BoardDemo";
+import { boardsCopy } from "../../data/site";
+---
+
+<section class="section boards dark" id="boards">
+  <div class="wrap boards__grid">
+    <div class="boards__copy reveal">
+      <span class="eyebrow">{boardsCopy.eyebrow}</span>
+      <h2 class="h2">{boardsCopy.title}</h2>
+      <p class="lead">{boardsCopy.lead}</p>
+
+      <ul class="boards__points">
+        {boardsCopy.points.map((p) => <li>{p}</li>)}
+      </ul>
+
+      <div class="agents__links" style="margin-top: 30px;">
+        <a class="tlink" href="#look">看真实的画板截图 ↗</a>
+        <a
+          class="tlink"
+          href="https://github.com/storytold/figcraft/blob/main/docs/parity-checklist.md"
+        >
+          功能对照清单 ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal reveal--d2">
+      <BoardDemo client:idle />
+    </div>
+  </div>
+</section>

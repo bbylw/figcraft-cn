@@ -1,57 +1,30 @@
 ---
-import { prints } from "../../data/site";
+import ArtGallery from "../react/ArtGallery";
+import { site } from "../../data/site";
 ---
 
-<section class="section wrap" id="made-in-figcraft">
-  <div class="sec-head">
-    <h2 class="t-head reveal">由 FigCraft 制作</h2>
-    <p class="t-body reveal reveal--d1 sec-head__lead">
-      下面每一份设计都完全通过 FigCraft 的命令 API 构建——也就是 MCP 服务器暴露给智能体的同一套 API——
-      并由 FigCraft 自带的渲染器以 2 倍分辨率导出。点击任意作品可放大检视原图。
-    </p>
+<section class="section wrap wrap--wide" id="made">
+  <div class="sechead reveal">
+    <div class="sechead__copy">
+      <span class="eyebrow">Made in FigCraft · 由 FigCraft 制作</span>
+      <h2 class="h2" style="margin-top: 16px;">
+        每一张，<br />
+        都是命令画出来的。
+      </h2>
+      <p class="lead sechead__lead">
+        下面每一份设计都完全通过 FigCraft 的命令 API 构建——也就是 MCP 服务器暴露给智能体的同一套 API——
+        并由 FigCraft 自带的渲染器以 2 倍分辨率导出。点开任意一张，看细节。
+      </p>
+    </div>
+    <span class="sechead__note">2× export · command API</span>
   </div>
 
-  <div class="gallery" style="margin-top: clamp(48px, 6vw, 88px);">
-    {
-      prints.map((p) => (
-        <figure
-          class="print reveal"
-          style="margin: 0;"
-          role="button"
-          tabindex="0"
-          aria-label={`放大检视作品：${p.maker}`}
-          data-zoom-src={p.src}
-          data-zoom-title={p.maker}
-          data-zoom-caption={p.alt}
-          data-zoom-file={`${p.meta[0]} · ${p.values.join(" · ")}`}
-        >
-          <div class="print__imgwrap">
-            <img
-              class="print__img"
-              src={p.src}
-              width={p.w}
-              height={p.h}
-              alt={p.alt}
-              style={`object-position: ${p.pos};`}
-              loading="lazy"
-              decoding="async"
-              referrerpolicy="no-referrer"
-            />
-          </div>
-          <figcaption class={`strip strip--${p.strip}`}>
-            <div class="strip__row">
-              {p.values.map((v) => (
-                <span>{v}</span>
-              ))}
-            </div>
-            <div class="strip__row strip__row--drop">
-              <span>{p.meta[0]}</span>
-              <span>{p.meta[1]}</span>
-            </div>
-            <div class="strip__row strip__row--maker">{p.maker}</div>
-          </figcaption>
-        </figure>
-      ))
-    }
+  <div class="reveal">
+    <ArtGallery client:idle />
   </div>
+
+  <p class="small muted reveal" style="margin-top: 22px;">
+    源文件都在 <a class="tlink" href={site.examples}>examples/</a>：ridgeline-app、ridgeline-design-system、
+    ridgeline-onboarding、ridgeline-studio-dashboard 与 glass-and-vectors。
+  </p>
 </section>

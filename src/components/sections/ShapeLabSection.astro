@@ -1,0 +1,26 @@
+---
+import ShapeLab from "../react/ShapeLab";
+---
+
+<section class="section lab" id="lab">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <div class="sechead__copy">
+        <span class="eyebrow">Vector · Paints · 试一试</span>
+        <h2 class="h2" style="margin-top: 16px;">
+          并集、减去、相交、排除。<br />
+          拖一下，看它重算。
+        </h2>
+        <p class="lead sechead__lead" style="color: #c8d8d1;">
+          真正的矢量网络，布尔组的操作数始终留在画布上。切一个运算看看结果如何变化，
+          再往下看看着色器填充：波浪、圆环、旋涡与等离子。
+        </p>
+      </div>
+      <span class="sechead__note">Live demo · click to switch</span>
+    </div>
+
+    <div class="reveal">
+      <ShapeLab client:idle />
+    </div>
+  </div>
+</section>

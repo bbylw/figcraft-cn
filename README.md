@@ -7,12 +7,16 @@
   </a>
 </p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.figcraft.png" width="128" height="128" alt="FigCraft 图标：薄荷绿方块上雕刻的变色龙">
+</p>
+
 <h1 align="center">FigCraft</h1>
 
 <p align="center">
-  <b>界面设计：一个开源、洁净室重新实现的 Figma，用纯 Rust 重写。</b><br>
+  <b>界面设计与原型：开源、可协作、纯 Rust 打造。</b><br>
   画框、自动布局、组件与变体、矢量网络、样式、变量与原型，<br>
-  全部运行于秒开的原生应用，可离线使用。开源，且属于你。
+  在一个秒开的原生应用里完成，可离线使用。开源，且属于你。
 </p>
 
 <p align="center">
@@ -20,6 +24,9 @@
   <img alt="macOS · Windows · Linux · FreeBSD · Web" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20FreeBSD%20%C2%B7%20Web-native-0EA5C6?style=flat-square">
   <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-3a3a3a?style=flat-square">
   <img alt="Status: early alpha" src="https://img.shields.io/badge/status-early%20alpha-d69e2e?style=flat-square">
+  <br>
+  <a href="https://sonarcloud.io/project/overview?id=storytold_figcraft"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
+  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/badge/Reviewed_by-CodeRabbit-2ea44f?style=flat-square&logo=coderabbit&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -115,6 +122,16 @@
   <p align="center"><sub><b>实时协作会话</b>：在一个 <code>figcraft-server</code> 文件上的三个应用，带有光标、选区、光标聊天与聚焦</sub></p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+  <img src="https://raw.githubusercontent.com/storytold/figcraft/main/docs/images/shot-8-board.png" alt="点阵网格上名为 Sprint retro 的画板文件：由回顾模板制作的 Sprint 14 回顾，含 Went well、To improve 与 Next steps 三列便签、投票结束后四张便签上的 3、2、1、1 票数；下方是一张由流程图模板生成的拉取请求流程图，形状之间以直线与折线连接并标有 Yes 与 No，右上角的计时器胶囊显示剩余 4:30 以及暂停、加一分钟、停止与结果按钮" width="100%">
+  <p align="center"><sub><b>画板</b>：白板文件类型，带便签、模板、连接线、共享计时器与投票，与设计文件活在同一个实时会话里</sub></p>
+</td>
+<td width="50%" valign="top">
+  <img src="https://raw.githubusercontent.com/storytold/figcraft/main/docs/images/shot-9-devmode-measure.png" alt="Ridgeline 首页的开发模式，选中精选路线卡片：画布上保留的红色标注线显示卡片到搜索框为 118.3、卡片到第一个路线行为 62.1、沿卡片左侧为 256.3，检查面板的 Measurements 区域在 Add measurement 菜单下列出这三条测量值" width="100%">
+  <p align="center"><sub><b>开发模式测量</b>：放在图层之间或沿边的红色标注线，保存在文件里并跟随图层移动 · <code>examples/ridgeline-app.figcraft</code></sub></p>
+</td>
+</tr>
 </table>
 
 <a id="made-in-figcraft"></a>
@@ -169,11 +186,12 @@
   <tr>
     <td width="50%" valign="top">
       <h3>自行构建的布局</h3>
-      两个方向的自动布局，支持换行与网格（固定、包裹和 <code>fr</code> 轨道，可跨列的单元格）、内边距、间距、包含文字基线的对齐方式、包裹 / 填充 / 固定尺寸、最小与最大尺寸、绝对定位、画布上直接拖动调整内边距与间距的操作手柄，以及用方向键让子元素在流式布局、网格单元与嵌套画框之间移动。其余情况则使用约束与布局网格。
+      两个方向的自动布局，支持换行与网格（固定、包裹和 <code>fr</code> 轨道，可跨列的单元格）、内边距、间距、包含文字基线的对齐方式、包裹 / 填充 / 固定尺寸、最小与最大尺寸、绝对定位、画布上直接拖动调整内边距与间距的操作手柄，以及用方向键让子元素在流式布局、网格单元与嵌套画框之间移动。其余情况则使用约束与布局网格。选中整齐排成一行、一列或网格的图层，拖动图层中心的圆环就能把它移到别处，其余图层带着间距自动合拢（按 Cmd/Ctrl 则交换两者）；按住 Shift 点击圆环可标记多个图层（已标记的圆环为实心，再 Shift 点击取消），拖动任意一个已标记的圆环即可一起移动。Esc 取消拖动，每次移动都只算一步撤销。
     </td>
     <td width="50%" valign="top">
       <h3>可扩展的组件</h3>
-      主组件、带可保留覆盖的实例、带变体的组件集、属性、交换实例、分离、重置覆盖与跳转主组件，以及带实时缩略图、搜索并拖拽到画框与自动布局中的资源面板。本地样式与变量（颜色、数字、字符串、布尔）支持模式、别名与作用域，可在变量表中编辑，并绑定到填充、描边、效果、布局网格与实例属性。填充、描边、效果与布局网格均可通过拖动行来重新排序。
+      主组件、带可保留覆盖的实例、带变体的组件集、属性、交换实例、分离、重置覆盖与跳转主组件，以及带实时缩略图、搜索并拖拽到画框与自动布局中的资源面板。本地样式与变量（颜色、数字、字符串、布尔）支持模式、别名与作用域，可在变量表中编辑，并绑定到填充、描边、效果、布局网格与实例属性。填充、描边、效果与布局网格均可通过拖动行来重新排序。要在文件间复制样式，先在源文件里清空选区，在<b>本地样式</b>的样式行菜单中选择<b>复制样式</b>；再到目标文件里右键画布并选择<b>粘贴到此处</b>，没有选中任何图层时，点击<b>本地样式</b>底部的新行即可编辑这份独立副本。<br>
+      颜色变量还可以在每个模式下由其他颜色计算得出：在变量表中指向某个颜色值（或用 Tab 聚焦到它），点击它的<b>创建计算</b>按钮。编辑器会以该颜色与自身混合的公式打开：选择<b>Alpha</b> 可为另一个颜色变量设置新的不透明度，选择<b>Mix</b> 则按<b>数量</b>把<b>从</b>混入<b>到</b>。混合的两端可以是颜色变量或<b>颜色</b>（手动输入十六进制值）。不透明度与数量可键入百分比，或用 Alt 拖动微调；每次更改都是一步撤销，色块紧随其后。会读取自己的计算会被拒绝。点击计算公式可再次编辑，也可以在那里选择<b>改用别名</b>。
     </td>
   </tr>
   <tr>
@@ -183,7 +201,7 @@
     </td>
     <td width="50%" valign="top">
       <h3>填充与效果</h3>
-      纯色、线性、径向、角向与菱形渐变（带画布手柄）、图像填充（填充、适配、裁剪、平铺，带调整与预设）、多重填充与描边、全部混合模式、投影与内阴影（扩散精确偏移轮廓）、图层与背景模糊（均匀或渐进）、噪声（单色、双色、多色）、纹理与玻璃（折射、色散、磨砂、光照）、蒙版。文件采用 sRGB 或 Display P3，导出时标记文件的色彩配置。
+      纯色、线性、径向、角向与菱形渐变（带画布手柄）、图像填充（填充、适配、裁剪、平铺，带调整与预设）、视频填充（桌面端支持 H.264 的 MP4 与 MOV，以及 VP9、VP8 或 AV1 的 WebM），可在填充选择器里播放、暂停并拖动预览，在不改动文件的情况下看它在画布上的效果；还有多重填充与描边、全部混合模式、投影与内阴影（扩散精确偏移轮廓）、图层与背景模糊（均匀或渐进）、噪声（单色、双色、多色）、纹理、着色器（在两种颜色之间生成波浪、圆环、旋涡或等离子）与玻璃（折射、色散、磨砂、光照）、蒙版。打开<b>偏好设置 ▸ 通用 ▸ 默认显示新蒙版</b>，可让蒙版图层保持在它所遮罩的图层下方可见；单个蒙版的<b>显示蒙版</b>可在外观里修改。文件采用 sRGB 或 Display P3，导出时标记文件的色彩配置。
     </td>
   </tr>
   <tr>
@@ -193,7 +211,7 @@
     </td>
     <td width="50%" valign="top">
       <h3>原型与交付</h3>
-      连接、触发器、操作与 Smart Animate 式转场，带条件变量的变量（交互编辑器中内置 if / else if / else，以及 <code>count + 1</code> 这类表达式），流程，带设备边框的演示视图、热点提示与检查面板，以及实时预览窗格。按住 Alt 在画布上测量距离与内边距；带测量的检查模式；按颜色分类的标注；就绪待开发列表（带聚焦视图）与比较更改（自画框标记为就绪以来的前后属性级差异）；以及代码（CSS、HTML、React、Leptos、SwiftUI、Compose），其中组件将其属性作为形参，固定在画框上的评论线程（回复、@提及、表情回应、已读状态）与具名版本历史。任意图层可按任意比例导出为 PNG、JPG、WebP、SVG 或 PDF。
+      连接、触发器、操作与 Smart Animate 式转场，带条件变量的变量（交互编辑器中内置 if / else if / else，以及 <code>count + 1</code> 这类表达式），流程，带设备边框、热点提示与检查面板的演示视图，实时预览窗格，以及把点击原型导出为单个 HTML 文件——离线也能在任何浏览器里打开。按住 Alt 在画布上测量距离与内边距；带测量的检查模式；按颜色分类的标注；就绪待开发列表（带聚焦视图）与比较更改（自画框标记为就绪以来的前后属性级差异）；以及代码（CSS、HTML、React、Vue、Leptos、SwiftUI、Compose、Android XML、ArkUI、Flutter 与 Uno C# Markup），其中组件将其属性作为形参，固定在画框上的评论线程（回复、@提及、表情回应、已读状态）与具名版本历史。任意图层可按任意比例导出为 PNG、JPG、WebP、SVG 或 PDF。
     </td>
   </tr>
 </table>
@@ -213,12 +231,15 @@ figcraft-cli export landing.figcraft -o out/ --format svg
 # 不带窗口地运行一段命令脚本
 figcraft-cli run build-card.json --out card.figcraft
 
-# 列出每条命令及其参数
-figcraft-cli commands --filter autoLayout
+# 一览全部命令 id，再看某一条命令的参数
+figcraft-cli commands
+figcraft-cli commands layout.add
 
-# 让智能体通过 MCP 驱动它（无界面，或附加到正在运行的应用）
-figcraft-cli mcp
-figcraft-cli mcp --attach 47800
+# 让智能体通过 MCP 在打开的应用里工作（先在偏好设置 ▸ 集成 ▸ AI 智能体中打开，
+# 或在 ArtCraft 启动器的 AI-MCP 开关里打开）
+figcraft-cli mcp --automation-read-root AGENT_FOLDER --automation-write-root AGENT_FOLDER
+# 或完全无界面：它的调用能命名的文件都留在这些文件夹里（例外见 docs/mcp.md）
+figcraft-cli mcp --headless --automation-read-root DIR --automation-write-root DIR
 ```
 
 桌面应用还提供一个仅回环的控制通道（`figcraft --control <port>`），用于检查 UI 状态、用指针与按键事件驱动工具，以及截图。参见 [`docs/control-protocol.md`](https://github.com/storytold/figcraft/blob/main/docs/control-protocol.md)、[`docs/mcp.md`](https://github.com/storytold/figcraft/blob/main/docs/mcp.md) 与 [`docs/cli.md`](https://github.com/storytold/figcraft/blob/main/docs/cli.md)。
@@ -230,9 +251,10 @@ figcraft-cli mcp --attach 47800
 - **持久化数据：** 文档存放于不可变有序映射中，因此撤销快照开销极低，布局、组件同步与文字测量只需重访发生变化的部分。
 - **自有渲染器：** 每个核心都用 tiny-skia 进行画布与导出渲染，支持图层混合、效果与蒙版；布尔运算来自 linesweeper，几何来自 kurbo，文字来自 skrifa 与 HarfRust。
 - **可在浏览器中运行：** 整套引擎与 UI 都能编译到 WebAssembly。
-- **无障碍：** 屏幕阅读器可为工具、图层行、字段、下拉框、标签页与菜单提供名称、角色、值与状态（桌面端通过 AccessKit），F6 在工具栏、图层、画布与属性之间移动键盘焦点（其中用 Tab，按 Esc 返回画布），并遵循系统的减弱动效设置，面板文字在两种主题下均满足 WCAG AA 对比度。
-- **多语言：** 英语、俄语与土耳其语（经母语者审校），以及西班牙语、法语、德语、巴西葡萄牙语、日语、韩语、简体中文、捷克语与印尼语的草稿版本，可在偏好设置中选择、取用系统或浏览器语言并实时切换；新增一门语言只需一个目录文件（[`docs/translating.md`](https://github.com/storytold/figcraft/blob/main/docs/translating.md)）。
-- **插件：** 沙箱化的 WebAssembly 插件（带计量、纯 Rust 解释器，有内存上限，无文件或网络访问，浏览器中同样如此），通过同一批命令发挥作用，每次运行算作一步撤销，权限限于其清单所申请的。Rust SDK 与两个示例插件位于 [`plugins/`](https://github.com/storytold/figcraft/tree/main/plugins)；参见 [`docs/plugins.md`](https://github.com/storytold/figcraft/blob/main/docs/plugins.md)。
+- **无障碍：** 屏幕阅读器可为工具、图层行、字段、下拉框、标签页与菜单提供名称、角色、值与状态（桌面端通过 AccessKit）；画板的便签、形状、文字、代码块与连接线按阅读顺序（先自上而下，再自左向右，每一区段是一个容纳自己对象的区域）朗读；F6 在工具栏、图层、画布与属性之间移动键盘焦点（其中用 Tab，按 Esc 返回画布），并遵循系统的减弱动效设置，面板文字在两种主题下均满足 WCAG AA 对比度。界面强调色（选区、焦点、激活工具、主按钮）是偏好项：可选预设、使用取色器或输入十六进制值；个人资料圈在实时会话之外也使用强调色。分享与激活工具按钮默认自动选取前景色，也可以在偏好设置中自行选择。
+- **偏好设置**分为通用、外观、画布与协作；桌面上还有文件（保存与恢复选项），当剪贴板图像设置或 AI 智能体设置可用时会出现集成。屏幕阅读器可以按区段标题导航。
+- **多语言：** 英语、俄语与土耳其语（经母语者审校），以及西班牙语、法语、德语、巴西葡萄牙语、日语、韩语、简体中文、捷克语、印尼语、格鲁吉亚语、越南语与波斯尼亚语的草稿版本，可在偏好设置中选择、取用系统或浏览器语言并实时切换；新增一门语言只需一个目录文件（[`docs/translating.md`](https://github.com/storytold/figcraft/blob/main/docs/translating.md)）。
+- **插件：** 沙箱化的 WebAssembly 插件（带计量、纯 Rust 解释器，有内存上限，无文件或网络访问，浏览器中同样如此），通过同一批命令发挥作用，每次运行算作一步撤销，权限限于其清单所申请的。Rust SDK 与九个示例插件位于 [`plugins/`](https://github.com/storytold/figcraft/tree/main/plugins) —— 包括 Watchface layer names（<code>theme-names</code>）与 Tick ring（<code>tick-ring</code>）；参见 [`docs/plugins.md`](https://github.com/storytold/figcraft/blob/main/docs/plugins.md)。
 - **实时协作会话（预览）：** 从应用中分享打开的文件（分享 ▸ 开始分享：通过服务器在线，或本地网络），把显示的短加入码（或邀请链接）交给其他人，即可共同编辑：所有人的更改实时同步，带有光标、选区、头像与跟随，撤销只撤回你自己的更改。其他人可从桌面应用（邀请链接会打开它）或浏览器版本加入。参见 [`docs/collab-protocol.md`](https://github.com/storytold/figcraft/blob/main/docs/collab-protocol.md)。
 - **自建服务器（预览）：** `figcraft-server` 保管团队的多个文件，从应用发布它们（文件 ▸ 发布到服务器…，或在偏好设置中分享 ▸ 在线并使用你自己的服务器），并发放分享链接与加入码，让人们可编辑或仅查看；文件在重启后保留，应用在原处重新连接。目前还没有账号：链接即权限。各发行版为 Linux 提供它，桌面应用通过 `wss://` 连接；[在租用的 Linux 服务器上托管](https://github.com/storytold/figcraft/blob/main/docs/server.md#deploy-on-a-linux-server) 需要 systemd 单元与 Caddy 或 nginx（或 Docker）。参见 [`docs/server.md`](https://github.com/storytold/figcraft/blob/main/docs/server.md)。
 - **永不崩溃：** 已发布的代码中没有任何 `unwrap`、`expect` 或 `panic`，由 clippy 强制保证；命令运行在守卫之后，因此一个 bug 只会使单个操作失败，而不会毁掉整个会话。
@@ -258,16 +280,28 @@ git clone https://github.com/storytold/craft-fonts ../craft-fonts
 
 如果你在首次构建之后才克隆它，请运行一次 `cargo clean -p figcraft-text`，以便下一次构建嵌入字体。
 
-**从模板开始。** 首页的「模板」标签页提供八个入门文件（移动应用、落地页、仪表盘、设计系统入门、线框套件、社媒帖子尺寸、演示幻灯片与图标集入门），也可以通过文件 ▸ 从模板新建… 打开。它们由原创的合成内容在代码中构建，因此脚本与智能体也能打开它们：`file.newFromTemplate {template}`（[`docs/mcp.md#starter-templates`](https://github.com/storytold/figcraft/blob/main/docs/mcp.md#starter-templates)）。
+**从模板开始。** 首页的「模板」标签页提供九个入门文件（移动应用、落地页、仪表盘、设计系统入门、线框套件、社媒帖子尺寸、演示幻灯片、含 54 枚线性图标的图标集入门与表盘入门），也可以通过文件 ▸ 从模板新建… 打开。它们由原创的合成内容在代码中构建，因此脚本与智能体也能打开它们：`file.newFromTemplate {template}`（[`docs/mcp.md#starter-templates`](https://github.com/storytold/figcraft/blob/main/docs/mcp.md#starter-templates)）。
+
+**用文件夹整理项目。** 首页的项目库把文件放在文件夹里，而不改动它们在磁盘上的位置。在网格视图里，文件夹卡片会显示其中前几个文件的小图。要给文件夹标颜色，右键点击它，或用 Tab 聚焦后按 Shift+F10 或菜单键，选择 Color 与一种颜色；Color ▸ None 可以去掉颜色。颜色随项目库保存，名称会和文件夹名字一起被读出，因此颜色不会单独承载信息。脚本与智能体使用 `projects.colorFolder {id, color}`。
+
+**选择文件封面。** 选中一个画框（或画板上的一个区段），选择 Object ▸ Set as thumbnail（`object.setThumbnail {id}`）。下次保存时，文件缩略图与首页卡片上只会显示该图层。要恢复第一页总览，右键画布上选中的画框或区段，选择 Restore default thumbnail，然后保存；图层仍留在文件里。
 
 对于 Web 版本，请安装 [trunk](https://trunkrs.dev/) 并运行 `cargo xtask wasm`。
 
 新的贡献者与 AI 智能体：请先从 [`AGENTS.md`](https://github.com/storytold/figcraft/blob/main/AGENTS.md) 看起，再阅读 [`docs/`](https://github.com/storytold/figcraft/tree/main/docs)。
 
-macOS（通用版，已签名并公证）、Windows（x64、x86 与 arm64）、Linux（AppImage、`.deb`、`.rpm`、Flatpak 与 tarball）、FreeBSD 与 Web 的安装包都附在每次 [GitHub release](https://github.com/storytold/figcraft/releases) 中。维护者：[`docs/releasing.md`](https://github.com/storytold/figcraft/blob/main/docs/releasing.md) 说明了发布版本如何构建、签名与发布。
+[最新 GitHub 发行版](https://github.com/storytold/figcraft/releases/latest)包含 macOS（Apple 芯片与 Intel，已签名并公证）、Windows（x64 与 ARM64）、Linux（AppImage、Debian、RPM、Flatpak、Arch Linux 与 tarball）、FreeBSD（x86_64 与 ARM64）以及 web 构建。32 位 Windows 的最后一个同时提供 x86 MSI 与便携 ZIP 的版本是 [FigCraft v0.16.0](https://github.com/storytold/figcraft/releases/tag/v0.16.0)。维护者可在 [`docs/releasing.md`](https://github.com/storytold/figcraft/blob/main/docs/releasing.md) 找到构建、签名与发布说明。
+
+目前预构建的 FreeBSD 下载需要 FreeBSD 15.1 或更高版本，与 FreeBSD 14.x 不兼容。
+
+在 macOS（11 Big Sur 或更高）与 Linux 上，可以用 [Homebrew](https://brew.sh) 安装应用，`brew upgrade` 会保持更新：
+
+```sh
+brew install --cask figcraft
+```
 
 > [!IMPORTANT]
-> **状态：** FigCraft 目前处于 **alpha（早期测试）** 阶段：按我们自己的估算，距离能真正替代 Figma 完成实际工作大约完成了 49%。Figma 几乎所有的主菜单都已接入（[`docs/parity-checklist.md`](https://github.com/storytold/figcraft/blob/main/docs/parity-checklist.md)），核心编辑器端到端可用，但 FigCraft 打开 `.fig` 文件仅是尽力而为，多人协作仅有首个预览版（由应用或自托管服务器托管的实时协作会话，带逐人撤销，以及用于编辑或仅查看的分享链接；目前还没有账号、团队或云），运行的是自己的 WebAssembly 插件而非 Figma 的，且尚未针对真实的 Figma 文档做过校验。逐领域如实的情况见 [roadmap](https://github.com/storytold/figcraft/blob/main/ROADMAP.md) 与 [`docs/target-app-parity.md`](https://github.com/storytold/figcraft/blob/main/docs/target-app-parity.md)。请预期会有粗糙的边缘，并欢迎提交 issue，或到 [Discord](https://discord.gg/artcraft) 告诉我们哪里出了问题。
+> **状态：** FigCraft 目前处于 **alpha（早期测试）** 阶段：按我们自己的估算，距离能真正替代专有工具完成实际工作大约完成了 49%。菜单清单里几乎所有跟踪到的界面设计动作都已接入（[`docs/parity-checklist.md`](https://github.com/storytold/figcraft/blob/main/docs/parity-checklist.md)），核心编辑器端到端可用，但 FigCraft 打开 `.fig` 文件仅是尽力而为，多人协作仅有首个预览版（由应用或自托管服务器托管的实时协作会话，带逐人撤销，以及用于编辑或仅查看的分享链接；目前还没有账号、团队或云），运行自己的 WebAssembly 插件，且尚未针对真实的设计文档做过校验。逐领域如实的情况见 [roadmap](https://github.com/storytold/figcraft/blob/main/ROADMAP.md) 与 [`docs/target-app-parity.md`](https://github.com/storytold/figcraft/blob/main/docs/target-app-parity.md)。请预期会有粗糙的边缘，并欢迎提交 issue，或到 [Discord](https://discord.gg/artcraft) 告诉我们哪里出了问题。
 
 <a id="privacy-and-online-sharing"></a>
 ## 隐私与在线分享
@@ -276,7 +310,7 @@ FigCraft 可离线工作：它没有账号，没有遥测，在你分享或加�
 
 - **分享 ▸ 在线会把文件上传到服务器。** 默认是公共服务器
   `collab.craftapps.dev`；你可以在偏好设置中改为另一个或你自己的服务器（构建时也可不包含它：[`docs/releasing.md`](https://github.com/storytold/figcraft/blob/main/docs/releasing.md#the-default-server)）。文件在你停止分享后仍保留在服务器上，直到你移除它（分享 ▸ 高级 ▸ 从服务器移除…）
-  或 30 天内无人打开——届时公共服务器会将其删除。
+  或有一段时间无人打开（默认服务器为 14 天）——届时服务器会将其删除。
 - **它并非端到端加密。** 到服务器的连接是加密的（TLS），但服务器以未加密形式存储文件，运行服务器的人可以读取。不要通过你不信任的服务器分享机密工作；请运行自己的
   服务器（[`docs/server.md`](https://github.com/storytold/figcraft/blob/main/docs/server.md)）或改用本地网络分享。
 - **代码或链接即权限。** 没有账号：任何持有编辑码或链接的人都能打开并修改文件，任何持有查看码或链接的人都能打开它。停止分享会撤销它们并断开其他所有人。
@@ -292,16 +326,31 @@ FigCraft 是 **创作系列应用（Crafting Apps）** 之一：来自 [ArtCraft
 
 | | 应用 | 用途 | 代码 | 了解更多 |
 |:-:|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | **界面设计、组件与原型 · 你在这里** | [GitHub](https://github.com/storytold/figcraft) | [官网](https://getartcraft.com/apps/figcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | 图像编辑 | [GitHub](https://github.com/storytold/photocraft) | [官网](https://getartcraft.com/apps/photocraft) |
+| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | 图像编辑：图层、蒙版、文字与真正的 PSD 文件 | [GitHub](https://github.com/storytold/photocraft) | [官网](https://getartcraft.com/apps/photocraft) |
 | <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | 矢量插画 | [GitHub](https://github.com/storytold/vectorcraft) | [官网](https://getartcraft.com/apps/vectorcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | 视频编辑、调色与声音 | [GitHub](https://github.com/storytold/filmcraft) | [官网](https://getartcraft.com/apps/filmcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | 照片图库与 RAW 显影 | [GitHub](https://github.com/storytold/lightcraft) | [官网](https://getartcraft.com/apps/lightcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | PDF 阅读、整理与保护 | [GitHub](https://github.com/storytold/pdfcraft) | [官网](https://getartcraft.com/apps/pdfcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | 动态图形与视觉特效 | [GitHub](https://github.com/storytold/effectcraft) | [官网](https://getartcraft.com/apps/effectcraft) |
 | <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | 页面排版与出版 | [GitHub](https://github.com/storytold/designcraft) | [官网](https://getartcraft.com/apps/designcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | **界面设计与原型 · 你在这里** | [GitHub](https://github.com/storytold/figcraft) | [官网](https://getartcraft.com/apps/figcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/wordcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png" alt="" width="32" height="32"> | **WordCraft** | 文字处理与文档 | [GitHub](https://github.com/storytold/wordcraft) | [官网](https://getartcraft.com/apps/wordcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/soundcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.soundcraft.png" alt="" width="32" height="32"> | **SoundCraft** | 音频录制与编辑 | [GitHub](https://github.com/storytold/soundcraft) | [官网](https://getartcraft.com/apps/soundcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/deckcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.deckcraft.png" alt="" width="32" height="32"> | **DeckCraft** | 演示文稿与幻灯片 | [GitHub](https://github.com/storytold/deckcraft) | [官网](https://getartcraft.com/apps/deckcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/cadcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.cadcraft.png" alt="" width="32" height="32"> | **CADCraft** | 计算机辅助设计 | [GitHub](https://github.com/storytold/cadcraft) | [官网](https://getartcraft.com/apps/cadcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/gridcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.gridcraft.png" alt="" width="32" height="32"> | **GridCraft** | 电子表格与数据 | [GitHub](https://github.com/storytold/gridcraft) | [官网](https://getartcraft.com/apps/gridcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/texturecraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.texturecraft.png" alt="" width="32" height="32"> | **TextureCraft** | 3D 纹理绘制 | [GitHub](https://github.com/storytold/texturecraft) | [官网](https://getartcraft.com/apps/texturecraft) |
+| <img src="https://raw.githubusercontent.com/storytold/craft-anything/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.craft-anything.png" alt="" width="32" height="32"> | **Craft Anything** | 看懂任何软件如何运作，再亲手做一个 | [GitHub](https://github.com/storytold/craft-anything) | [官网](https://getartcraft.com/apps/craft-anything) |
+| <img src="https://raw.githubusercontent.com/tangency-labs/solidcraft/main/assets/icons/app/linux/exports/hicolor/64x64/apps/io.tangencylabs.solidcraft.png" alt="" width="32" height="32"> | **SolidCraft** | 参数化 3D CAD，由 Tangency Labs 制作（社区应用） | [GitHub](https://github.com/tangency-labs/solidcraft) | |
+| <img src="https://raw.githubusercontent.com/storytold/anicraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.anicraft.png" alt="" width="32" height="32"> | **AniCraft** | 2D 矢量动画 | [GitHub: AniCraft](https://github.com/storytold/anicraft) | [官网](https://getartcraft.com/apps/anicraft) |
+|  | **ArtCraft** | AI 辅助的图像与视频创作 | [GitHub: ArtCraft](https://github.com/storytold/artcraft) | [官网](https://getartcraft.com/) |
+| <img src="https://raw.githubusercontent.com/storytold/craft-launcher/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.artcraft-launcher.png" alt="" width="32" height="32"> | **ArtCraft Launcher** | 发现并安装 Craft 应用 | [GitHub: ArtCraft Launcher](https://github.com/storytold/craft-launcher) | [Releases](https://github.com/storytold/craft-launcher/releases) |
+| <img src="https://raw.githubusercontent.com/storytold/fontcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.fontcraft.png" alt="" width="32" height="32"> | **FontCraft** | 浏览、比较与管理字体 | [GitHub: FontCraft](https://github.com/storytold/fontcraft) | |
+| <img src="https://raw.githubusercontent.com/storytold/loopcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.loopcraft.png" alt="" width="32" height="32"> | **LoopCraft** | 节拍、模式与歌曲 | [GitHub: LoopCraft](https://github.com/storytold/loopcraft) | |
+| <img src="https://raw.githubusercontent.com/storytold/materialcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.materialcraft.png" alt="" width="32" height="32"> | **MaterialCraft** | 程序化材质 | [GitHub: MaterialCraft](https://github.com/storytold/materialcraft) | [官网](https://getartcraft.com/apps/materialcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/stencilcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.stencilcraft.png" alt="" width="32" height="32"> | **StencilCraft** | 模板设计与切割准备 | [GitHub: StencilCraft](https://github.com/storytold/stencilcraft) | |
 
-以及 [**ArtCraft**](https://getartcraft.com/) 本身，我们为渴望真正掌控权的艺术家打造的 AI 图像与视频工作室。
+以及 [**ArtCraft**](https://getartcraft.com/) 本身，我们为渴望真正掌控的创作者打造的 AI 图像与视频工作室。
 
 创作系列应用遵循相同的约定：洁净室与纯 Rust、原生支持 macOS、Windows、Linux 与 FreeBSD、通过 WebAssembly 在浏览器中运行，并且完全可由智能体驱动。
 
@@ -311,7 +360,7 @@ FigCraft 是 **创作系列应用（Crafting Apps）** 之一：来自 [ArtCraft
   <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
 </p>
 
-<h3 align="center">来和我们一起创作吧</h3>
+<h3 align="center">来和我们一起做点东西吧</h3>
 
 <p align="center">
   我们的 Discord 是创作者们聚集的地方：勾勒第一个应用的设计师、只想要按钮好看点的开发者、插画师、电影制作人、字体控，
