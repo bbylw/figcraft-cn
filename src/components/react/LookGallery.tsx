@@ -57,9 +57,27 @@ export default function LookGallery() {
             <i />
           </span>
           <span className="look__file">{item.file ?? "figcraft-server · live session"}</span>
-          <span className="look__count">
-            {String(active + 1).padStart(2, "0")} / {String(look.length).padStart(2, "0")}
-          </span>
+          <div className="look__nav">
+            <button
+              type="button"
+              className="look__arrow"
+              onClick={() => setActive((active - 1 + look.length) % look.length)}
+              aria-label="上一张截图"
+            >
+              ←
+            </button>
+            <span className="look__count" aria-live="polite">
+              {String(active + 1).padStart(2, "0")} / {String(look.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              className="look__arrow"
+              onClick={() => setActive((active + 1) % look.length)}
+              aria-label="下一张截图"
+            >
+              →
+            </button>
+          </div>
         </div>
         <figure className="look__fig">
           <img
@@ -71,7 +89,7 @@ export default function LookGallery() {
             loading="lazy"
             decoding="async"
           />
-          <figcaption className="look__cap">
+          <figcaption className="look__cap" key={`cap-${item.id}`}>
             <h3>
               {item.title} <span className="muted">· {item.kicker}</span>
             </h3>

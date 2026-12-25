@@ -34,13 +34,16 @@ import { proofFacts, proofTiles } from "../../data/site";
       <div class="reveal">
         <div class="layers" aria-label="分层架构">
           <div class="layer layer--top">
-            应用层 <span>界面 · CLI · 控制通道 · MCP · 协作服务器</span>
+            <b><em>L3</em>应用层</b>
+            <span class="layer__desc">界面 · CLI · 控制通道 · MCP · 协作服务器</span>
           </div>
           <div class="layer layer--mid">
-            命令注册表 <span>400+ 条命令 · 守卫 · 一步撤销</span>
+            <b><em>L2</em>命令注册表</b>
+            <span class="layer__desc">400+ 条命令 · 守卫 · 一步撤销</span>
           </div>
           <div class="layer layer--base">
-            文档与渲染 <span>不可变映射 · tiny-skia · HarfRust</span>
+            <b><em>L1</em>文档与渲染</b>
+            <span class="layer__desc">不可变映射 · tiny-skia · HarfRust</span>
           </div>
         </div>
         <p class="layers__note">

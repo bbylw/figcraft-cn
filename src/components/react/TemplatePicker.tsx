@@ -37,7 +37,7 @@ export default function TemplatePicker() {
             选择入门模板 <span>{templates.length} 个模板 · 由原创合成内容在代码中构建</span>
           </div>
           <div className="dlg__list" role="listbox" aria-label="入门模板">
-            {templates.map((t) => (
+            {templates.map((t, i) => (
               <button
                 key={t.id}
                 type="button"
@@ -46,8 +46,16 @@ export default function TemplatePicker() {
                 className={`dlg__t${tplId === t.id ? " is-on" : ""}`}
                 onClick={() => setTplId(t.id)}
               >
-                <b>{t.label}</b>
-                <span>{t.spec}</span>
+                <span className="dlg__t-no" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="dlg__t-text">
+                  <b>{t.label}</b>
+                  <span>{t.spec}</span>
+                </span>
+                <span className="dlg__t-tick" aria-hidden="true">
+                  ✓
+                </span>
               </button>
             ))}
           </div>
@@ -64,7 +72,7 @@ export default function TemplatePicker() {
             首页的「模板」标签页，或「文件 ▸ 从模板新建…」都能打开这九个入门文件；脚本与智能体同样能打开它们。
           </span>
           <a className="btn btn--dark btn--sm" href={site.latest}>
-            下载 FigCraft <span className="btn__arrow">↗</span>
+            下载 FigCraft
           </a>
         </div>
       </div>

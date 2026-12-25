@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { prints } from "../../data/site";
 
 const CATS = ["全部", "界面", "矢量", "玻璃", "图表", "编辑器"] as const;
@@ -6,6 +6,8 @@ const CATS = ["全部", "界面", "矢量", "玻璃", "图表", "编辑器"] as 
 export default function ArtGallery() {
   const [cat, setCat] = useState<(typeof CATS)[number]>("全部");
   const [open, setOpen] = useState<number | null>(null);
+  const closeBtn = useRef<HTMLButtonElement | null>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
 
   const items = useMemo(
     () => (cat === "全部" ? prints : prints.filter((p) => p.cat === cat)),
@@ -16,7 +18,9 @@ export default function ArtGallery() {
 
   useEffect(() => {
     if (open === null) return;
+    lastFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
+    closeBtn.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") setOpen((i) => (i === null ? i : (i + 1) % items.length));
@@ -27,6 +31,7 @@ export default function ArtGallery() {
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
+      lastFocus.current?.focus?.();
     };
   }, [open, items.length, close]);
 
@@ -96,23 +101,35 @@ export default function ArtGallery() {
                 <code className="lbox__file">{current.meta}</code>
               </div>
               <div className="lbox__controls">
+                {items.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="lbox__btn"
+                      onClick={() =>
+                        setOpen((i) => (i === null ? i : (i - 1 + items.length) % items.length))
+                      }
+                      aria-label="上一张"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      className="lbox__btn"
+                      onClick={() => setOpen((i) => (i === null ? i : (i + 1) % items.length))}
+                      aria-label="下一张"
+                    >
+                      →
+                    </button>
+                  </>
+                )}
                 <button
+                  ref={closeBtn}
                   type="button"
-                  className="lbox__btn"
-                  onClick={() => setOpen((i) => (i === null ? i : (i - 1 + items.length) % items.length))}
-                  aria-label="上一张"
+                  className="lbox__btn lbox__btn--close"
+                  onClick={close}
+                  aria-label="关闭检视"
                 >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className="lbox__btn"
-                  onClick={() => setOpen((i) => (i === null ? i : (i + 1) % items.length))}
-                  aria-label="下一张"
-                >
-                  →
-                </button>
-                <button type="button" className="lbox__btn" onClick={close} aria-label="关闭检视">
                   关闭 · Esc
                 </button>
               </div>
@@ -121,7 +138,12 @@ export default function ArtGallery() {
               <img src={current.src} alt={current.alt} width={current.w} height={current.h} />
             </div>
             <p className="lbox__cap">
-              {current.values.join(" · ")} — 完全由 FigCraft 命令 API 构建，并由自带渲染器以 2 倍分辨率导出。
+              <span>
+                {current.values.join(" · ")} — 完全由 FigCraft 命令 API 构建，并由自带渲染器以 2 倍分辨率导出。
+              </span>
+              <span className="lbox__hint">
+                {items.length > 1 ? "← → 切换 · Esc 关闭" : "Esc 关闭"}
+              </span>
             </p>
           </div>
         </div>

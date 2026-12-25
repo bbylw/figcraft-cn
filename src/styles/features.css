@@ -4,12 +4,38 @@
 }
 
 .feat__row {
+  position: relative;
   display: grid;
   grid-template-columns: 72px minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(16px, 3vw, 48px);
   padding: clamp(26px, 3vw, 42px) 0;
   border-bottom: 1px solid var(--line);
   transition: background 0.25s;
+}
+
+.feat__row::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 30px;
+  bottom: 30px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--mint);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.feat__row:hover::before {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1320px) {
+  .feat__row::before {
+    display: none;
+  }
 }
 
 .feat__row:hover {
@@ -134,7 +160,7 @@
   text-align: left;
 }
 
-.ctable th {
+.ctable thead th {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 500;
@@ -146,8 +172,27 @@
   white-space: nowrap;
 }
 
-.ctable th:first-child {
+.ctable thead th:first-child {
   color: var(--ink);
+}
+
+.ctable thead th:nth-child(n + 2)::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: var(--mint);
+  vertical-align: 1px;
+}
+
+.ctable thead th:nth-child(3)::before {
+  background: var(--amber);
+}
+
+.ctable thead th:nth-child(4)::before {
+  background: var(--blue);
 }
 
 .ctable td {
@@ -171,10 +216,21 @@
   background: rgba(5, 219, 164, 0.06);
 }
 
-.ctable td:first-child {
+.ctable tbody th {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1.55;
   color: var(--ink);
   white-space: nowrap;
+  background: none;
+}
+
+.ctable tbody tr:last-child th {
+  border-bottom: 0;
 }
 
 .ctable td code {
@@ -248,10 +304,15 @@
   color: #fff;
 }
 
+.lab__op:active {
+  transform: scale(0.97);
+}
+
 .lab__op.is-on {
   background: var(--mint);
   border-color: var(--mint);
   color: #05251d;
+  box-shadow: 0 8px 20px rgba(5, 219, 164, 0.25);
 }
 
 .lab__op.is-on em {
@@ -268,10 +329,31 @@
   overflow: hidden;
 }
 
+.lab__canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 70% at 65% 30%, rgba(5, 219, 164, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
 .lab__canvas svg {
+  position: relative;
   display: block;
   width: 100%;
   height: auto;
+  animation: lab-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes lab-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .lab__canvas-tag {
@@ -310,12 +392,27 @@
   aspect-ratio: 1.35;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s, border-color 0.25s;
+}
+
+.shader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 58%);
+}
+
+.shader:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
 }
 
 .shader span {
   position: absolute;
   left: 8px;
   bottom: 7px;
+  z-index: 1;
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.04em;
@@ -363,20 +460,35 @@
 .lab__cmd {
   position: relative;
   border-radius: 16px;
-  background: #0e1a17;
+  background: linear-gradient(160deg, #10201c, #0c1613);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 18px 18px 16px;
+  padding: 16px 18px 16px;
   font-family: var(--font-mono);
   font-size: clamp(11.5px, 0.9vw, 13px);
   line-height: 1.75;
   color: #d9ede5;
   white-space: pre-wrap;
   overflow-x: auto;
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.5);
 }
 
 .lab__cmd b {
   color: var(--mint-bright);
   font-weight: 500;
+}
+
+.lab__cmd-fn {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: #fff;
+  font-weight: 600;
+}
+
+.lab__cmd-str {
+  color: var(--mint-bright);
 }
 
 .lab__note {

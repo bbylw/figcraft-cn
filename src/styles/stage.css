@@ -344,6 +344,36 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  animation: cmd-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stage__cmd::after {
+  content: "▍";
+  margin-left: 3px;
+  color: var(--mint-bright);
+  animation: caret 1.15s steps(1) infinite;
+}
+
+@keyframes cmd-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes caret {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .stage__cmd b {
@@ -447,6 +477,7 @@
 }
 
 .look__tab {
+  position: relative;
   display: grid;
   grid-template-columns: 32px 1fr;
   gap: 10px;
@@ -456,11 +487,27 @@
   padding: 13px 14px;
   border-radius: 14px;
   border: 1px solid transparent;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.look__tab.is-on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  bottom: 15px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--mint);
 }
 
 .look__tab:hover {
   background: rgba(251, 250, 246, 0.8);
+  transform: translateX(2px);
+}
+
+.look__tab.is-on:hover {
+  transform: none;
 }
 
 .look__tab.is-on {
@@ -523,12 +570,41 @@
   white-space: nowrap;
 }
 
-.look__count {
+.look__nav {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.look__arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  color: #c8d8d1;
+  font-size: 12px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.look__arrow:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.look__arrow:active {
+  transform: scale(0.92);
+}
+
+.look__count {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--mint-bright);
-  flex: 0 0 auto;
+  min-width: 46px;
+  text-align: center;
 }
 
 .look__fig {
@@ -561,6 +637,18 @@
   gap: 8px;
   padding: 20px 22px 24px;
   background: var(--card);
+  animation: cap-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes cap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .look__cap h3 {

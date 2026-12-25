@@ -55,7 +55,7 @@ export default function BoardDemo() {
       <div className="bd__top">
         <span className="bd__title">{boardDemo.title}</span>
         <div className="bd__timer">
-          <span className="bd__clock" aria-live="off">
+          <span className={`bd__clock${seconds <= 30 ? " is-low" : ""}`} aria-live="off">
             {fmt(seconds)}
           </span>
           <button
@@ -104,7 +104,9 @@ export default function BoardDemo() {
                   aria-label={`${n.text}，当前 ${v} 票，点击加一票`}
                 >
                   {n.text}
-                  <span className="bd__votes">{v}</span>
+                  <span className="bd__votes" key={v}>
+                    {v}
+                  </span>
                 </button>
               );
             })}

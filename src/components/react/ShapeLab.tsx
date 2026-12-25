@@ -21,6 +21,7 @@ export default function ShapeLab() {
     }
   };
 
+  const cmdLines = op.cmd.split("\n");
   const gid = `lab-g-${opId}`;
   const sid = `lab-s-${opId}`;
   const maskId = `lab-m-${opId}`;
@@ -48,6 +49,7 @@ export default function ShapeLab() {
           <span className="lab__canvas-tag">peak-a + peak-b · sun</span>
           <span className="lab__size">420 × 300</span>
           <svg
+            key={opId}
             viewBox="0 0 420 300"
             role="img"
             aria-label={`布尔运算演示：${op.label}。两座山峰与一轮太阳${op.note}`}
@@ -171,9 +173,22 @@ export default function ShapeLab() {
           再叠上渐变、着色器或玻璃，全在同一个文件里完成。
         </p>
         <pre className="lab__cmd" aria-live="polite">
-          <b>{op.en.toLowerCase()}</b>
+          <span className="lab__cmd-fn">{cmdLines[0]}</span>
           {"\n"}
-          {op.cmd.slice(op.cmd.indexOf("{") + 1)}
+          {cmdLines.slice(1).map((line, i) => (
+            <span key={i}>
+              {line.split(/("[^"]*")/g).map((part, j) =>
+                part.startsWith('"') ? (
+                  <span key={j} className="lab__cmd-str">
+                    {part}
+                  </span>
+                ) : (
+                  <span key={j}>{part}</span>
+                ),
+              )}
+              {"\n"}
+            </span>
+          ))}
         </pre>
         <div className="lab__actions">
           <button type="button" className="lab__copy" onClick={copy}>

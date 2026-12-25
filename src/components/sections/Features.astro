@@ -61,7 +61,7 @@ import { featureCols, features, featureProse } from "../../data/site";
           {
             features.map((r) => (
               <tr>
-                <td>{r.name}</td>
+                <th scope="row">{r.name}</th>
                 <td set:html={r.ui} />
                 <td set:html={r.cli} />
                 <td set:html={r.mcp} />

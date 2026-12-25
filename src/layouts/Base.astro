@@ -31,10 +31,18 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f2f0e9" />
+    <link rel="canonical" href="https://figcraft.ndjp.net/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/img/apps/figcraft.png" />
+    <meta property="og:url" content="https://figcraft.ndjp.net/" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://figcraft.ndjp.net/img/apps/figcraft.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://figcraft.ndjp.net/img/apps/figcraft.png" />
     <link rel="icon" type="image/png" sizes="256x256" href="/img/apps/figcraft.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -59,8 +67,11 @@ const {
         </nav>
 
         <div class="nav__actions">
+          <a class="nav__gh" href={site.repo} target="_blank" rel="noopener">
+            GitHub
+          </a>
           <a class="btn btn--dark btn--sm" href={site.latest}>
-            {hero.primary.label} <span class="btn__arrow">↗</span>
+            {hero.primary.label}
           </a>
         </div>
 
@@ -85,8 +96,11 @@ const {
             </a>
           ))
         }
+        <a href={site.repo} target="_blank" rel="noopener" data-nav-close>
+          GitHub 源码
+        </a>
         <a class="btn btn--dark" href={site.latest} data-nav-close style="margin-top: 10px;">
-          {hero.primary.label} ↗
+          {hero.primary.label}
         </a>
       </div>
     </header>
@@ -95,8 +109,9 @@ const {
 
     <script is:inline>
       (function () {
-        /* 滚动进度 */
+        /* 滚动进度与导航状态 */
         var prog = document.querySelector("[data-progress]");
+        var nav = document.querySelector(".nav");
         /* 章节高亮 */
         var links = Array.prototype.slice.call(document.querySelectorAll("[data-spy]"));
         var targets = links
@@ -111,6 +126,9 @@ const {
           var docH = Math.max(document.documentElement.scrollHeight - vh, 1);
           if (prog) {
             prog.style.transform = "scaleX(" + Math.min(Math.max(y / docH, 0), 1).toFixed(4) + ")";
+          }
+          if (nav) {
+            nav.classList.toggle("is-scrolled", y > 12);
           }
           var probe = y + vh * 0.34;
           var activeId = "";
